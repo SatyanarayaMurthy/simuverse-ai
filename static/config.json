@@ -1,0 +1,71 @@
+{
+  "title": "SimuVerse AI",
+  "heading": "Test tomorrow\u2019s decisions today.",
+  "category": "Scenario simulation",
+  "subtitle": "Forecast demand, explore inventory policies and validate a selected strategy under unseen disruptions.",
+  "instructions": "Tune simulation assumptions. Historical daily demand is editable in the complete JSON configuration.",
+  "action": "Simulate alternatives",
+  "accent": "#395bcb",
+  "side": "#172b54",
+  "tint": "#eaf0ff",
+  "mark": "S",
+  "controls": [
+    {
+      "key": "demand_shock",
+      "label": "Demand shock fraction",
+      "min": 0,
+      "max": 2,
+      "step": 0.05
+    },
+    {
+      "key": "disruption_probability",
+      "label": "Disruption probability",
+      "min": 0,
+      "max": 1,
+      "step": 0.05
+    },
+    {
+      "key": "risk_weight",
+      "label": "Risk weight",
+      "min": 0,
+      "max": 1,
+      "step": 0.05
+    },
+    {
+      "key": "capacity",
+      "label": "Daily capacity",
+      "min": 1,
+      "max": 100000,
+      "step": 1
+    },
+    {
+      "key": "lead_time",
+      "label": "Lead time (days)",
+      "min": 1,
+      "max": 7,
+      "step": 1
+    },
+    {
+      "key": "scenarios",
+      "label": "Scenario samples",
+      "min": 30,
+      "max": 500,
+      "step": 10
+    },
+    {
+      "key": "horizon",
+      "label": "Forecast days",
+      "min": 7,
+      "max": 60,
+      "step": 1
+    },
+    {
+      "key": "budget",
+      "label": "Search budget",
+      "min": 5,
+      "max": 20,
+      "step": 1
+    }
+  ],
+  "slug": "simuverse-ai"
+}
