@@ -28,6 +28,11 @@ def worlds(m,sd,c,seed):
     demand=np.maximum(0,np.rint(m[None,:]*(1+c['demand_shock']*stress)+rng.normal(0,sd,(n,h))))
     disruption=rng.random((n,h))<c['disruption_probability']
     return demand,disruption
+def upper_tail_mean(cost,alpha=.9):
+    """Empirical expected shortfall: fractional boundary weight for finite samples."""
+    a=np.sort(np.asarray(cost,float))[::-1];mass=len(a)*(1-alpha)
+    whole=int(math.floor(mass+1e-12));fraction=max(0,mass-whole)
+    return float((a[:whole].sum()+(fraction*a[whole] if whole<len(a) else 0))/mass)
 def evaluate(policy,demand,disruption,c):
     n,h=demand.shape;inventory=np.full(n,c['initial_stock'],float); pipeline=np.zeros((n,h+c['lead_time']+1));cost=np.zeros(n);lost=np.zeros(n);ordering=np.zeros(n)
     for t in range(h):
@@ -38,7 +43,7 @@ def evaluate(policy,demand,disruption,c):
         if t+c['lead_time']<h:pipeline[:,t+c['lead_time']]+=order
         else:order[:]=0
         ordering+=order;cost+=c['holding_cost']*inventory+c['shortage_cost']*short+c['order_cost']*order
-    q=float(np.quantile(cost,.9));tail=float(cost[cost>=q].mean()); fill=1-float(lost.sum()/max(demand.sum(),1))
+    q=float(np.quantile(cost,.9));tail=upper_tail_mean(cost); fill=1-float(lost.sum()/max(demand.sum(),1))
     return {'target':int(policy),'mean_cost':round(float(cost.mean()),3),'p90_cost':round(q,3),'tail_cost':round(tail,3),'fill_rate_pct':round(100*fill,3),'objective':round(float(cost.mean())+c['risk_weight']*(tail-float(cost.mean())),3)}
 def run(c):
     if not isinstance(c,dict):raise ValueError('Expected JSON object')
@@ -66,4 +71,4 @@ def run(c):
     stress=dict(c,demand_shock=min(2,c['demand_shock']+.30),disruption_probability=min(1,c['disruption_probability']+.20))
     stressed=evaluate(chosen,*worlds(m,sd,stress,c['seed']+2),stress);log('adversarial_stress','Apply stronger demand/supply shocks in a separate scenario set')
     gain=100*(reference['objective']-selected['objective'])/max(reference['objective'],1e-12)
-    return {'status':'Validated' if selected['objective']<=reference['objective'] else 'Needs review','metrics':{'Selected target':chosen,'Holdout mean cost':selected['mean_cost'],'Holdout fill rate %':selected['fill_rate_pct'],'Risk-adjusted improvement %':round(gain,2),'Stress fill rate %':stressed['fill_rate_pct']},'summary':f'Forecast: {best}. Selected order-up-to target {chosen}; baseline {baseline}. Independent scenario validation objective improvement: {gain:.2f}%.','trace':trace,'tables':{'Forecast validation':[{'model':k,'MAE':round(v,3)} for k,v in scores.items()],'Search candidates':list(evaluated.values()),'Independent scenarios':[dict(scenario='Baseline',**reference),dict(scenario='Selected',**selected),dict(scenario='Stronger shocks',**stressed)]},'chart':{'title':'Demand forecast (units/day)','labels':[str(i+1) for i in range(len(m))],'values':m.round(2).tolist()},'limitations':['Forecast and policy evaluation use synthetic default history and simulated future worlds. No real supplier validation.','Lost-sales inventory model; cost units are user-defined.','Scenario search is bounded, not globally optimal. Tail cost is empirical CVaR-like average above 90th percentile.','No GPU or live LLM needed.']}
+    return {'status':'Validated' if selected['objective']<=reference['objective'] else 'Needs review','metrics':{'Selected target':chosen,'Holdout mean cost':selected['mean_cost'],'Holdout fill rate %':selected['fill_rate_pct'],'Risk-adjusted improvement %':round(gain,2),'Stress fill rate %':stressed['fill_rate_pct']},'summary':f'Forecast: {best}. Selected order-up-to target {chosen}; baseline {baseline}. Independent scenario validation objective improvement: {gain:.2f}%.','trace':trace,'tables':{'Forecast validation':[{'model':k,'MAE':round(v,3)} for k,v in scores.items()],'Search candidates':list(evaluated.values()),'Independent scenarios':[dict(scenario='Baseline',**reference),dict(scenario='Selected',**selected),dict(scenario='Stronger shocks',**stressed)]},'chart':{'title':'Demand forecast (units/day)','labels':[str(i+1) for i in range(len(m))],'values':m.round(2).tolist()},'limitations':['Forecast and policy evaluation use synthetic default history and simulated future worlds. No real supplier validation.','Lost-sales inventory model; cost units are user-defined.','Scenario search is bounded, not globally optimal. Tail cost is empirical expected shortfall of the worst 10%, with fractional boundary weight.','No GPU or live LLM needed.']}

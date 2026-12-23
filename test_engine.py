@@ -14,3 +14,8 @@ class DomainTests(unittest.TestCase):
  def test_invalid(self):
   for change in [{'history':[1]*5},{'scenarios':0},{'lead_time':0},{'disruption_probability':2},{'seed':True}]:
    with self.assertRaises(ValueError):run(dict(demo(),**change))
+
+ def test_tail_mean_discrete(self):
+  from engine import upper_tail_mean
+  self.assertAlmostEqual(upper_tail_mean([0,0,0,0,100],.7),100/1.5)
+  self.assertAlmostEqual(upper_tail_mean([0,0,0,100],.9),100)

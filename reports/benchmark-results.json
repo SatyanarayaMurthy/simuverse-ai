@@ -1,0 +1,89 @@
+{
+  "dataset": "synthetic demand history and independent simulated worlds",
+  "runs": [
+    {
+      "seed": 19,
+      "shock": 0.0,
+      "baseline_cost": 9358.704,
+      "selected_cost": 9253.665,
+      "improvement_pct": 1.12,
+      "stress_fill_rate": 73.609,
+      "status": "Validated"
+    },
+    {
+      "seed": 42,
+      "shock": 0.0,
+      "baseline_cost": 9363.636,
+      "selected_cost": 9201.054,
+      "improvement_pct": 1.74,
+      "stress_fill_rate": 74.352,
+      "status": "Validated"
+    },
+    {
+      "seed": 71,
+      "shock": 0.0,
+      "baseline_cost": 9266.047,
+      "selected_cost": 9027.458,
+      "improvement_pct": 2.57,
+      "stress_fill_rate": 73.317,
+      "status": "Validated"
+    },
+    {
+      "seed": 19,
+      "shock": 0.25,
+      "baseline_cost": 12918.66,
+      "selected_cost": 12851.039,
+      "improvement_pct": 0.52,
+      "stress_fill_rate": 67.809,
+      "status": "Validated"
+    },
+    {
+      "seed": 42,
+      "shock": 0.25,
+      "baseline_cost": 13116.891,
+      "selected_cost": 13077.962,
+      "improvement_pct": 0.3,
+      "stress_fill_rate": 68.77,
+      "status": "Validated"
+    },
+    {
+      "seed": 71,
+      "shock": 0.25,
+      "baseline_cost": 12415.15,
+      "selected_cost": 12350.511,
+      "improvement_pct": 0.52,
+      "stress_fill_rate": 67.691,
+      "status": "Validated"
+    },
+    {
+      "seed": 19,
+      "shock": 0.5,
+      "baseline_cost": 17861.393,
+      "selected_cost": 17793.772,
+      "improvement_pct": 0.38,
+      "stress_fill_rate": 62.985,
+      "status": "Validated"
+    },
+    {
+      "seed": 42,
+      "shock": 0.5,
+      "baseline_cost": 17966.298,
+      "selected_cost": 17927.369,
+      "improvement_pct": 0.22,
+      "stress_fill_rate": 63.966,
+      "status": "Validated"
+    },
+    {
+      "seed": 71,
+      "shock": 0.5,
+      "baseline_cost": 17302.514,
+      "selected_cost": 17237.875,
+      "improvement_pct": 0.37,
+      "stress_fill_rate": 62.858,
+      "status": "Validated"
+    }
+  ],
+  "mean_improvement_pct": 0.86,
+  "wins": 9,
+  "limitations": "Not realized operational savings; scenario generator assumptions are shared."
+}
